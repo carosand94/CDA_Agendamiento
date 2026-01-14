@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Usuario - CDA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root{
+      --blue:#0d23c7;
+      --yellow:#f4c400;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background:#f4f6ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .card{
+      width:min(95%,420px);
+      background:white;
+      padding:2rem;
+      border-radius:var(--radius);
+      box-shadow:0 10px 28px rgba(0,0,0,0.12);
+    }
+
+    h1{
+      text-align:center;
+      color:var(--blue);
+      margin-bottom:1rem;
+    }
+
+    label{
+      font-weight:600;
+      margin-top:1rem;
+      display:block;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin-top:6px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    .btn{
+      width:100%;
+      margin-top:1.5rem;
+      padding:12px;
+      background:var(--yellow);
+      color:#000;
+      border:none;
+      border-radius:28px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .btn:hover{opacity:.9}
+
+    .msg{
+      margin-top:1rem;
+      padding:10px;
+      border-radius:8px;
+      text-align:center;
+      font-weight:600;
+    }
+
+    .error{background:#ffd6d6; color:#900}
+    .ok{background:#d6ffe2; color:#065f1e}
+
+    .back{
+      margin-top:1rem;
+      text-align:center;
+    }
+
+    .back a{
+      color:var(--blue);
+      font-weight:600;
+      text-decoration:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Registro de Usuario</h1>
+
+    <form id="formRegistro">
+      <label>Nombre completo</label>
+      <input type="text" id="nombre">
+
+      <label>Número de documento</label>
+      <input type="number" id="documento">
+
+      <label>Correo electrónico</label>
+      <input type="email" id="correo">
+
+      <label>Contraseña</label>
+      <input type="password" id="password">
+
+      <button type="submit" class="btn">Registrar</button>
+    </form>
+
+    <div id="mensaje" class="msg" hidden></div>
+
+    <div class="back">
+      <a href="index.html">← Volver al inicio</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('formRegistro');
+    const msg = document.getElementById('mensaje');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const documento = document.getElementById('documento').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      msg.hidden = false;
+
+      if(!nombre || !documento || !correo || !password){
+        msg.textContent = 'Todos los campos son obligatorios';
+        msg.className = 'msg error';
+        return;
+      }
+
+      if(password.length < 8){
+        msg.textContent = 'La contraseña debe tener mínimo 8 caracteres';
+        msg.className = 'msg error';
+        return;
+      }
+
+      msg.textContent = 'Usuario registrado correctamente';
+      msg.className = 'msg ok';
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
